@@ -1,0 +1,20 @@
+resources:
+  pipelines:
+    pipeline_1:
+      name: pipeline_1
+      
+      catalog: ${var.catalog}
+      target: ${var.schema}
+      
+      libraries:
+        - glob:
+            include: ../../src/pipeline_1/transformations/**
+      
+      root_path: ../../src/pipeline_1
+      
+      serverless: true
+      
+      continuous: false
+      photon: true
+      
+      channel: CURRENT
